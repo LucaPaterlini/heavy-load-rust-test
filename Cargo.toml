@@ -1,0 +1,18 @@
+[package]
+name = "heavy_test"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+sysinfo = "0.32"
+rayon = "1.10"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.release.package."*"]
+opt-level = 3
